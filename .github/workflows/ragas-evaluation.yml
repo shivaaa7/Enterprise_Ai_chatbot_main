@@ -37,6 +37,7 @@ jobs:
       - name: Run RAGAS quality gates
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           python - <<'PY'
           import os

@@ -42,6 +42,7 @@ jobs:
         env:
           PROMPTFOO_DISABLE_TELEMETRY: '1'
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/src
         run: |
           python - <<'PY'
           from pathlib import Path
