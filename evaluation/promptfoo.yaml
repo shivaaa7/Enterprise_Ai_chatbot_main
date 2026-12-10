@@ -1,0 +1,14 @@
+description: Enterprise Research Assistant workflow evaluation
+prompts:
+  - '{{prompt}}'
+providers:
+  - id: file://scripts/promptfoo_provider.py
+defaultTest:
+  assert:
+    - type: model-graded-closedqa
+      value: '{{reference}}'
+    - type: llm-rubric
+      value: >-
+        The answer must address the user prompt and every material claim must be
+        supported by the supplied evidence contexts: {{contexts}}
+tests: []

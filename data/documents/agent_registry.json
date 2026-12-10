@@ -1,0 +1,47 @@
+{
+  "agents": [
+    {
+      "name": "SupervisorAgent",
+      "capabilities": [
+        "routing",
+        "orchestration"
+      ]
+    },
+    {
+      "name": "ResearchAgent",
+      "capabilities": [
+        "research",
+        "rag",
+        "web_search"
+      ]
+    },
+    {
+      "name": "EvaluationAgent",
+      "capabilities": [
+        "evaluation",
+        "eval"
+      ]
+    },
+    {
+      "name": "WriterAgent",
+      "capabilities": [
+        "writing",
+        "reporting"
+      ]
+    },
+    {
+      "name": "SafetyAgent",
+      "capabilities": [
+        "safety",
+        "guardrails"
+      ]
+    },
+    {
+      "name": "ApprovalAgent",
+      "capabilities": [
+        "approval",
+        "review"
+      ]
+    }
+  ]
+}

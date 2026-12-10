@@ -1,0 +1,10 @@
+{
+  "server_name": "enterprise-mcp",
+  "version": "1.0",
+  "tools": [
+    "rag",
+    "text2sql",
+    "evaluation",
+    "guardrails"
+  ]
+}

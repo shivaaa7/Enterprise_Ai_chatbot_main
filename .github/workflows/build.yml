@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Compile Python sources
+        run: python -m compileall -q src scripts
+
+      - name: Build deployable source bundle
+        run: |
+          mkdir -p dist/research-assistant
+          cp -r src data evaluation scripts requirements.txt pyproject.toml readme.md dist/research-assistant/
+          python -m zipfile -c dist/research-assistant.zip dist/research-assistant
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-assistant-${{ github.sha }}
+          path: dist/research-assistant.zip
+          if-no-files-found: error
+          retention-days: 14

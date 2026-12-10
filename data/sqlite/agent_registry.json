@@ -1,0 +1,29 @@
+{
+  "agents": [
+    {
+      "name": "RouterAgent",
+      "capabilities": [
+        "route"
+      ]
+    },
+    {
+      "name": "ResearchAgent",
+      "capabilities": [
+        "rag",
+        "web_search"
+      ]
+    },
+    {
+      "name": "SQLAgent",
+      "capabilities": [
+        "text2sql"
+      ]
+    },
+    {
+      "name": "EvaluationAgent",
+      "capabilities": [
+        "eval"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+name: LangSmith Smoke Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+
+      - name: Publish a real workflow evaluation
+        env:
+          LANGCHAIN_API_KEY: ${{ secrets.LANGCHAIN_API_KEY }}
+          LANGCHAIN_PROJECT: enterprise-research-assistant-smoke
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          from research_assistant.data_ingestion import load_evaluation_dataset
+          from research_assistant.evaluation.integrations import LangSmithAdapter
+          from research_assistant.evaluation.service import EvaluationService
+          from research_assistant.evaluation.workflow_outputs import generate_workflow_samples
+
+          if not __import__('os').environ.get('LANGCHAIN_API_KEY'):
+              raise SystemExit('LANGCHAIN_API_KEY secret is required')
+          dataset = Path('data/documents/evaluation_dataset.json')
+          samples = generate_workflow_samples(load_evaluation_dataset(dataset))
+          report = EvaluationService(
+              dataset,
+              langsmith=LangSmithAdapter(strict=True),
+          ).evaluate(
+              {sample.case.id: sample.answer for sample in samples},
+              {sample.case.id: sample.contexts for sample in samples},
+          )
+          if 'langsmith' not in report.integrations:
+              raise SystemExit('LangSmith publication was not recorded')
+          print(f'Published evaluation report {report.report_id}')
+          PY

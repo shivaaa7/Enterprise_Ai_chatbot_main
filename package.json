@@ -1,0 +1,7 @@
+{
+  "name": "enterprise-research-assistant-evaluation",
+  "private": true,
+  "devDependencies": {
+    "promptfoo": "0.120.8"
+  }
+}

@@ -1,0 +1,36 @@
+# LLM and workflow orchestration
+langchain>=0.3,<1.0
+langchain-community>=0.3,<1.0
+langchain-openai>=0.3,<1.0
+langchain-text-splitters>=0.3,<1.0
+langgraph>=0.2,<1.0
+
+# Knowledge-base file formats
+pypdf>=5.0,<7.0
+python-docx>=1.1,<2.0
+reportlab>=4.0,<5.0
+types-reportlab>=4.0,<5.0
+
+# Application UI and configuration
+streamlit>=1.40,<2.0
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+python-dotenv>=1.0,<2.0
+
+# Persistence and infrastructure
+SQLAlchemy>=2.0,<3.0
+redis>=5.2,<6.0
+
+# Observability
+langsmith>=0.2,<1.0
+
+# Evaluation integrations
+ragas>=0.2,<1.0
+# Promptfoo is a Node.js CLI integration; install separately with:
+# npm install --save-dev promptfoo
+
+# Quality and testing
+pytest>=8.3,<9.0
+pytest-asyncio>=0.24,<1.0
+ruff>=0.8,<1.0
+mypy>=1.13,<2.0

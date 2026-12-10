@@ -1,0 +1,21 @@
+{
+  "event": "competitor_analysis",
+  "status": "success",
+  "records_processed": 19,
+  "competitors_loaded": true,
+  "pricing_loaded": true,
+  "message": "Competitor comparison generated",
+  "sample_comparison": {
+    "competitor_name": "DataSphere 1",
+    "product_name": "Suite 1",
+    "pricing": "$64/month; $856/year; free trial: Yes; enterprise support: Yes",
+    "strengths": [
+      "Emerging market position with 6.88% market share",
+      "Annual revenue of $889 million",
+      "Features: AI, Free trial: Yes, Enterprise support: Yes"
+    ],
+    "weaknesses": [
+      "Limited market share"
+    ]
+  }
+}

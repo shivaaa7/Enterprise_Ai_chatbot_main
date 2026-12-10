@@ -1,0 +1,38 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local application data
+data/sqlite/vectors/*
+data/sqlite/*.db
+data/sqlite/*.db-*
+!data/**/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE and OS
+.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+node_modules/
+.venv313/
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+# Application memory and conversation data
+data/sqlite/agent_memory*.json

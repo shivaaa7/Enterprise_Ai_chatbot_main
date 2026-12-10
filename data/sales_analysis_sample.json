@@ -1,0 +1,34 @@
+{
+  "event": "sales_analysis",
+  "status": "success",
+  "records_processed": 400,
+  "csv_loaded": true,
+  "database_loaded": true,
+  "best_quarter": "2025 Q3",
+  "revenue_trend": "Revenue trend is downward; the latest quarter differs from the earliest quarter by $585.00 million.",
+  "top_products": [
+    "Product 62",
+    "Product 59",
+    "Product 23"
+  ],
+  "quarterly_comparison": [
+    {
+      "quarter": "2025 Q1",
+      "revenue": 40801.0,
+      "growth_rate": 6.47,
+      "key_insights": [
+        "Quarterly revenue was $40801.00 million.",
+        "Average growth was 6.47%."
+      ]
+    },
+    {
+      "quarter": "2025 Q2",
+      "revenue": 39094.0,
+      "growth_rate": 8.55,
+      "key_insights": [
+        "Quarterly revenue was $39467.00 million.",
+        "Revenue decreased from the previous quarter."
+      ]
+    }
+  ]
+}

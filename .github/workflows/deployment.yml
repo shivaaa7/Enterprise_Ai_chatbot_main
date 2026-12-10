@@ -1,0 +1,63 @@
+name: Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: GitHub deployment environment
+        required: true
+        default: production
+        type: environment
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  AZURE_WEBAPP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Build deployment package
+        run: |
+          mkdir -p package
+          cp -r src data evaluation scripts requirements.txt pyproject.toml readme.md package/
+          cd package
+          zip -r ../research-assistant.zip .
+
+      - name: Authenticate to Azure
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Configure Streamlit startup command
+        run: |
+          az webapp config set \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_WEBAPP_NAME" \
+            --startup-file "python -m streamlit run src/research_assistant/ui/app.py --server.address=0.0.0.0 --server.port=8000"
+
+      - name: Deploy package
+        run: |
+          az webapp deploy \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --name "$AZURE_WEBAPP_NAME" \
+            --src-path research-assistant.zip \
+            --type zip
+
+      - name: Verify deployment health endpoint
+        run: |
+          APP_URL="https://${AZURE_WEBAPP_NAME}.azurewebsites.net"
+          curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-connrefused "$APP_URL" >/dev/null

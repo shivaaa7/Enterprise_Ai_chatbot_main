@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "prompt": "Summarize quarterly sales",
+    "expected_answer": "Summary of quarterly sales",
+    "ground_truth": "Quarterly sales summary",
+    "correctness": 1.0,
+    "groundedness": 0.98,
+    "faithfulness": 0.97,
+    "hallucination": false
+  },
+  {
+    "id": 2,
+    "prompt": "Top competitor by revenue",
+    "expected_answer": "Acme Corp",
+    "ground_truth": "Acme Corp",
+    "correctness": 0.95,
+    "groundedness": 0.94,
+    "faithfulness": 0.96,
+    "hallucination": false
+  }
+]

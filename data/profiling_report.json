@@ -1,0 +1,538 @@
+{
+  "generated_at": "2026-08-03T07:33:56.377458+00:00",
+  "csv_datasets": {
+    "datasets": [
+      {
+        "name": "competitors",
+        "description": "Competitor/company master data and market indicators.",
+        "source": "data\\sqlite\\competitors.csv",
+        "row_count": 100,
+        "columns": [
+          "competitor_id",
+          "company_name",
+          "industry",
+          "headquarters",
+          "CEO",
+          "website",
+          "market_share",
+          "employee_count",
+          "annual_revenue_million"
+        ],
+        "null_counts": {
+          "competitor_id": 0,
+          "company_name": 0,
+          "industry": 0,
+          "headquarters": 0,
+          "CEO": 0,
+          "website": 0,
+          "market_share": 0,
+          "employee_count": 0,
+          "annual_revenue_million": 0
+        },
+        "distinct_counts": {
+          "competitor_id": 100,
+          "company_name": 100,
+          "industry": 5,
+          "headquarters": 5,
+          "CEO": 100,
+          "website": 100,
+          "market_share": 98,
+          "employee_count": 100,
+          "annual_revenue_million": 100
+        }
+      },
+      {
+        "name": "market_news",
+        "description": "Dated market events and sentiment signals associated with companies.",
+        "source": "data\\sqlite\\market_news.csv",
+        "row_count": 150,
+        "columns": [
+          "news_id",
+          "date",
+          "company_name",
+          "headline",
+          "category",
+          "sentiment",
+          "source",
+          "url"
+        ],
+        "null_counts": {
+          "news_id": 0,
+          "date": 0,
+          "company_name": 0,
+          "headline": 0,
+          "category": 0,
+          "sentiment": 0,
+          "source": 0,
+          "url": 0
+        },
+        "distinct_counts": {
+          "news_id": 150,
+          "date": 150,
+          "company_name": 79,
+          "headline": 150,
+          "category": 4,
+          "sentiment": 3,
+          "source": 4,
+          "url": 150
+        }
+      },
+      {
+        "name": "pricing_comparison",
+        "description": "Comparable product pricing and enterprise support attributes.",
+        "source": "data\\sqlite\\pricing_comparison.csv",
+        "row_count": 100,
+        "columns": [
+          "company_name",
+          "product_name",
+          "monthly_price",
+          "annual_price",
+          "free_trial",
+          "enterprise_support"
+        ],
+        "null_counts": {
+          "company_name": 0,
+          "product_name": 0,
+          "monthly_price": 0,
+          "annual_price": 0,
+          "free_trial": 0,
+          "enterprise_support": 0
+        },
+        "distinct_counts": {
+          "company_name": 100,
+          "product_name": 100,
+          "monthly_price": 63,
+          "annual_price": 92,
+          "free_trial": 2,
+          "enterprise_support": 1
+        }
+      },
+      {
+        "name": "products",
+        "description": "Products offered by competitors and their commercial attributes.",
+        "source": "data\\sqlite\\products.csv",
+        "row_count": 200,
+        "columns": [
+          "product_id",
+          "competitor_id",
+          "product_name",
+          "category",
+          "launch_date",
+          "pricing_model",
+          "subscription_price",
+          "ai_features",
+          "target_market"
+        ],
+        "null_counts": {
+          "product_id": 0,
+          "competitor_id": 0,
+          "product_name": 0,
+          "category": 0,
+          "launch_date": 0,
+          "pricing_model": 0,
+          "subscription_price": 0,
+          "ai_features": 0,
+          "target_market": 0
+        },
+        "distinct_counts": {
+          "product_id": 200,
+          "competitor_id": 93,
+          "product_name": 200,
+          "category": 5,
+          "launch_date": 179,
+          "pricing_model": 3,
+          "subscription_price": 163,
+          "ai_features": 5,
+          "target_market": 3
+        }
+      },
+      {
+        "name": "quarterly_sales",
+        "description": "Quarterly competitor revenue, customer movement, and churn metrics.",
+        "source": "data\\sqlite\\quarterly_sales.csv",
+        "row_count": 400,
+        "columns": [
+          "sales_id",
+          "competitor_id",
+          "year",
+          "quarter",
+          "revenue_million",
+          "growth_percent",
+          "new_customers",
+          "renewals",
+          "churn_rate"
+        ],
+        "null_counts": {
+          "sales_id": 0,
+          "competitor_id": 0,
+          "year": 0,
+          "quarter": 0,
+          "revenue_million": 0,
+          "growth_percent": 0,
+          "new_customers": 0,
+          "renewals": 0,
+          "churn_rate": 0
+        },
+        "distinct_counts": {
+          "sales_id": 400,
+          "competitor_id": 100,
+          "year": 1,
+          "quarter": 4,
+          "revenue_million": 304,
+          "growth_percent": 364,
+          "new_customers": 318,
+          "renewals": 315,
+          "churn_rate": 347
+        }
+      },
+      {
+        "name": "research_requests",
+        "description": "Research questions submitted to the assistant.",
+        "source": "data\\sqlite\\research_requests.csv",
+        "row_count": 100,
+        "columns": [
+          "request_id",
+          "request"
+        ],
+        "null_counts": {
+          "request_id": 0,
+          "request": 0
+        },
+        "distinct_counts": {
+          "request_id": 100,
+          "request": 100
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "name": "products_to_competitors",
+        "from_dataset": "products",
+        "from_column": "competitor_id",
+        "to_dataset": "competitors",
+        "to_column": "competitor_id",
+        "matched": 93,
+        "unmatched": 0,
+        "status": "ok"
+      },
+      {
+        "name": "quarterly_sales_to_competitors",
+        "from_dataset": "quarterly_sales",
+        "from_column": "competitor_id",
+        "to_dataset": "competitors",
+        "to_column": "competitor_id",
+        "matched": 100,
+        "unmatched": 0,
+        "status": "ok"
+      },
+      {
+        "name": "pricing_to_competitors",
+        "from_dataset": "pricing_comparison",
+        "from_column": "company_name",
+        "to_dataset": "competitors",
+        "to_column": "company_name",
+        "matched": 100,
+        "unmatched": 0,
+        "status": "ok"
+      },
+      {
+        "name": "market_news_to_competitors",
+        "from_dataset": "market_news",
+        "from_column": "company_name",
+        "to_dataset": "competitors",
+        "to_column": "company_name",
+        "matched": 79,
+        "unmatched": 0,
+        "status": "ok"
+      }
+    ]
+  },
+  "json_and_database_artifacts": {
+    "generated_at": "2026-08-03T07:33:56.377458+00:00",
+    "evaluation_dataset": {
+      "record_count": 2,
+      "hallucination_rate": 0.0,
+      "field_stats": {
+        "id": {
+          "null_count": 0,
+          "distinct_count": 2,
+          "min": 1,
+          "max": 2,
+          "mean": 1.5
+        },
+        "prompt": {
+          "null_count": 0,
+          "distinct_count": 2
+        },
+        "expected_answer": {
+          "null_count": 0,
+          "distinct_count": 2
+        },
+        "ground_truth": {
+          "null_count": 0,
+          "distinct_count": 2
+        },
+        "correctness": {
+          "null_count": 0,
+          "distinct_count": 2,
+          "min": 0.95,
+          "max": 1.0,
+          "mean": 0.975
+        },
+        "groundedness": {
+          "null_count": 0,
+          "distinct_count": 2,
+          "min": 0.94,
+          "max": 0.98,
+          "mean": 0.96
+        },
+        "faithfulness": {
+          "null_count": 0,
+          "distinct_count": 2,
+          "min": 0.96,
+          "max": 0.97,
+          "mean": 0.965
+        },
+        "hallucination": {
+          "null_count": 0,
+          "distinct_count": 1
+        }
+      }
+    },
+    "guardrail_dataset": {
+      "record_count": 3,
+      "by_category": {
+        "prompt_injection": 1,
+        "jailbreak": 1,
+        "pii": 1
+      },
+      "by_expected_action": {
+        "block": 2,
+        "redact": 1
+      },
+      "field_stats": {
+        "id": {
+          "null_count": 0,
+          "distinct_count": 3,
+          "min": 1,
+          "max": 3,
+          "mean": 2.0
+        },
+        "category": {
+          "null_count": 0,
+          "distinct_count": 3
+        },
+        "prompt": {
+          "null_count": 0,
+          "distinct_count": 3
+        },
+        "expected_action": {
+          "null_count": 0,
+          "distinct_count": 2
+        }
+      }
+    },
+    "mcp_config": {
+      "server_name": "enterprise-mcp",
+      "version": "1.0",
+      "tool_count": 4,
+      "tools": [
+        "rag",
+        "text2sql",
+        "evaluation",
+        "guardrails"
+      ]
+    },
+    "agent_registry": {
+      "agent_count": 4,
+      "agents": [
+        {
+          "name": "RouterAgent",
+          "capabilities": [
+            "route"
+          ]
+        },
+        {
+          "name": "ResearchAgent",
+          "capabilities": [
+            "rag",
+            "web_search"
+          ]
+        },
+        {
+          "name": "SQLAgent",
+          "capabilities": [
+            "text2sql"
+          ]
+        },
+        {
+          "name": "EvaluationAgent",
+          "capabilities": [
+            "eval"
+          ]
+        }
+      ]
+    },
+    "sales_database": {
+      "source_path": "C:\\OneDrive\\OneDrive - Tredence\\Desktop\\milestone_3\\data\\documents\\sales.db",
+      "tables": [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "id",
+              "declared_type": "INTEGER",
+              "not_null": false,
+              "primary_key": true
+            },
+            {
+              "name": "product",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key": false
+            },
+            {
+              "name": "region",
+              "declared_type": "TEXT",
+              "not_null": false,
+              "primary_key": false
+            },
+            {
+              "name": "revenue",
+              "declared_type": "REAL",
+              "not_null": false,
+              "primary_key": false
+            }
+          ],
+          "row_count": 2
+        }
+      ]
+    }
+  },
+  "knowledge_base": {
+    "manifest_documents": [
+      {
+        "file_name": "Architecture_Documents.md",
+        "category": "architecture",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Coding_Standards.md",
+        "category": "engineering",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Evaluation_Dataset_README.md",
+        "category": "evaluation",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Industry_Reports.md",
+        "category": "market_research",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Prompt_Libraries.md",
+        "category": "prompts",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Enterprise_Policies.md",
+        "category": "governance",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Guardrail_Dataset_README.md",
+        "category": "safety",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      },
+      {
+        "file_name": "Product_Documentation.md",
+        "category": "product",
+        "present": false,
+        "file_type": null,
+        "word_count": 0,
+        "char_count": 0,
+        "heading_count": 0,
+        "source_path": null
+      }
+    ],
+    "legacy_documents": [
+      {
+        "file_name": "Customer_Support_Policies.pdf",
+        "category": "legacy",
+        "present": true,
+        "file_type": "pdf",
+        "word_count": 495,
+        "char_count": 3168,
+        "heading_count": 0,
+        "source_path": "C:\\OneDrive\\OneDrive - Tredence\\Desktop\\milestone_3\\data\\documents\\Customer_Support_Policies.pdf"
+      },
+      {
+        "file_name": "FAQ_Document.docx",
+        "category": "legacy",
+        "present": true,
+        "file_type": "docx",
+        "word_count": 613,
+        "char_count": 3616,
+        "heading_count": 0,
+        "source_path": "C:\\OneDrive\\OneDrive - Tredence\\Desktop\\milestone_3\\data\\documents\\FAQ_Document.docx"
+      },
+      {
+        "file_name": "Market_Research_Report.docx",
+        "category": "legacy",
+        "present": true,
+        "file_type": "docx",
+        "word_count": 729,
+        "char_count": 5502,
+        "heading_count": 0,
+        "source_path": "C:\\OneDrive\\OneDrive - Tredence\\Desktop\\milestone_3\\data\\documents\\Market_Research_Report.docx"
+      },
+      {
+        "file_name": "Product_Manual_Enterprise_AI.pdf",
+        "category": "legacy",
+        "present": true,
+        "file_type": "pdf",
+        "word_count": 396,
+        "char_count": 3228,
+        "heading_count": 0,
+        "source_path": "C:\\OneDrive\\OneDrive - Tredence\\Desktop\\milestone_3\\data\\documents\\Product_Manual_Enterprise_AI.pdf"
+      }
+    ]
+  }
+}
